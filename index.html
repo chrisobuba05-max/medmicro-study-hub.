@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedMicro Study Hub — a Medical Microbiology Learning Platform created and developed by CHRISPINUS OBUBA.">
+<title>MedMicro Study Hub | CHRISPINUS OBUBA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="medmicro-logo.png">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+       <div class="brand">
+    <span class="brand-icon">✚</span>
+    <div>
+        <h2>MedMicro</h2>
+        <small>STUDY HUB</small>
+        <small class="creator-label">BY CHRISPINUS OBUBA</small>
+    </div>
+</div>
+
+        <div class="nav-heading">MENU</div>
+
+        <button class="nav-link active" data-page="dashboard">
+            ◫ Dashboard
+        </button>
+
+        <div class="nav-heading">MICROBIOLOGY</div>
+
+        <button class="nav-link" data-subject="virology">
+            🦠 Virology
+        </button>
+
+        <button class="nav-link" data-subject="bacteriology">
+            🔬 Bacteriology
+        </button>
+
+        <button class="nav-link" data-subject="mycology">
+            🍄 Mycology
+        </button>
+
+        <button class="nav-link" data-subject="parasitology">
+            🧬 Parasitology
+        </button>
+
+        <div class="nav-heading">MY LEARNING</div>
+
+        <button class="nav-link" data-page="bookmarks">
+            ★ Bookmarks
+        </button>
+
+        <button class="nav-link" data-page="quiz">
+            ☑ Practice MCQs
+        </button>
+
+<button class="nav-link" data-page="flashcards">
+    🗂 Flashcards
+</button>
+<button class="nav-link" data-page="studyTimer">
+    ⏱️ Study Timer
+</button>
+<button class="nav-link" id="themeToggle">
+    🌙 Dark Mode
+</button>
+
+
+        <div class="sidebar-footer">
+            <p>MEDICAL EDUCATION</p>
+            <small>Learn • Understand • Revise</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+
+            <div class="topbar-title">
+                <h3>Medical Microbiology</h3>
+                <small>Your personal learning space</small>
+            </div>
+
+            <div class="student-label">
+                <span>👨‍⚕️</span>
+                <span>Medical Student</span>
+            </div>
+        </header>
+
+
+        <section class="content-area">
+
+            <!-- DASHBOARD -->
+            <section id="dashboardPage" class="page">
+                <!-- MEDMICRO BRAND LOGO -->
+<div class="logo-container">
+    <img
+        src="medmicro-logo.png"
+        alt="MedMicro Study Hub - Created and developed by CHRISPINUS OBUBA"
+        class="main-logo"
+    >
+</div>
+
+  <div class="welcome-banner">
+    <div>
+        <p class="eyebrow">WELCOME TO MEDMICRO STUDY HUB</p>
+
+        <h1>Medical Microbiology, Made Easier.</h1>
+
+        <h2 class="creator-name">CHRISPINUS OBUBA</h2>
+
+        <p class="creator-role">Creator & Developer</p>
+
+        <p>
+            A Medical Microbiology Learning Platform designed
+            to help students explore microorganisms, understand
+            diseases and prepare confidently for medical examinations.
+        </p>
+
+        <button id="startLearning" class="primary-btn">
+            Start learning →
+        </button>
+    </div>
+
+    <div class="banner-icon">🔬</div>
+</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>SUBJECTS</span>
+                        <h2>04</h2>
+                        <small>Learning modules</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>TOPICS</span>
+                        <h2 id="topicCount">0</h2>
+                        <small>Available topics</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>COMPLETED</span>
+                        <h2 id="completedCount">0</h2>
+                        <small>Topics studied</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>BOOKMARKS</span>
+                        <h2 id="bookmarkCount">0</h2>
+                        <small>Saved topics</small>
+                    </div>
+                </div> 
+<!-- STUDENT LEARNING PROGRESS -->
+<div class="progress-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Learning Progress</h2>
+            <p>Track your medical microbiology learning journey.</p>
+        </div>
+    </div>
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+            <div>
+                <span class="progress-label">OVERALL COMPLETION</span>
+                <h2 id="progressPercentage">0%</h2>
+            </div>
+
+            <div class="progress-icon">🎯</div>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <div class="progress-details">
+            <div>
+                <strong id="progressCompleted">0</strong>
+                <span>Completed</span>
+            </div>
+
+            <div>
+                <strong id="progressRemaining">0</strong>
+                <span>Remaining</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- DAILY STUDY GOALS AND STREAKS -->
+<div class="study-goals-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Daily Study Goals</h2>
+            <p>Build consistency and keep your learning on track.</p>
+        </div>
+    </div>
+
+    <div class="study-goals-grid">
+
+        <div class="study-goal-card">
+            <span class="goal-icon">🎯</span>
+            <h3>Daily Learning Target</h3>
+            <p>How many topics would you like to study daily?</p>
+
+            <div class="goal-setting">
+                <input
+                    type="number"
+                    id="dailyGoalInput"
+                    min="1"
+                    max="20"
+                    value="3"
+                >
+                <button id="saveGoalBtn">Save Goal</button>
+            </div>
+
+            <div class="daily-progress">
+                <div class="daily-progress-track">
+                    <div id="dailyGoalBar"></div>
+                </div>
+
+                <p id="dailyGoalStatus">0 of 3 topics completed today</p>
+            </div>
+        </div>
+
+        <div class="study-streak-card">
+            <div class="streak-item">
+                <span>🔥</span>
+                <div>
+                    <h2 id="currentStreak">0</h2>
+                    <p>Current study streak</p>
+                </div>
+            </div>
+
+            <div class="streak-divider"></div>
+
+            <div class="streak-item">
+                <span>🏆</span>
+                <div>
+                    <h2 id="longestStreak">0</h2>
+                    <p>Longest study streak</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- WEEKLY STUDY CALENDAR -->
+<div class="weekly-calendar-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Weekly Study Activity</h2>
+            <p>See your learning consistency throughout the week.</p>
+        </div>
+    </div>
+
+    <div class="weekly-calendar-card">
+
+        <div class="weekly-calendar-header">
+            <div>
+                <h3>This Week</h3>
+                <p id="weeklyStudySummary">
+                    Your weekly study activity will appear here.
+                </p>
+            </div>
+
+            <span class="calendar-icon">📅</span>
+        </div>
+
+        <div id="weeklyCalendar" class="weekly-calendar-grid">
+            <!-- Daily activity will be generated by JavaScript -->
+        </div>
+
+        <div class="calendar-legend">
+            <span class="legend-dot inactive"></span>
+            <small>No study activity</small>
+
+            <span class="legend-dot active"></span>
+            <small>Topics studied</small>
+        </div>
+
+    </div>
+</div>
+
+<!-- MONTHLY STUDY REPORT -->
+<div class="monthly-report-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Monthly Study Report</h2>
+            <p>Track your learning achievements month by month.</p>
+        </div>
+    </div>
+
+    <div class="monthly-report-card">
+
+        <div class="monthly-report-header">
+            <div>
+                <h3>Monthly Performance</h3>
+                <p id="monthlyReportSubtitle">
+                    Your monthly learning summary.
+                </p>
+            </div>
+
+            <span class="monthly-report-icon">📊</span>
+        </div>
+
+        <div class="month-selector">
+            <label for="reportMonth">Select Month:</label>
+            <input
+                type="month"
+                id="reportMonth"
+            >
+        </div>
+
+        <div class="monthly-report-grid">
+
+            <div class="monthly-stat">
+                <span>📚</span>
+                <h3 id="monthlyTopics">0</h3>
+                <p>Topics Studied</p>
+            </div>
+
+            <div class="monthly-stat">
+                <span>📅</span>
+                <h3 id="monthlyActiveDays">0</h3>
+                <p>Active Study Days</p>
+            </div>
+
+            <div class="monthly-stat">
+                <span>🎯</span>
+                <h3 id="monthlyGoalDays">0</h3>
+                <p>Daily Goals Achieved</p>
+            </div>
+
+        </div>
+
+        <div class="monthly-report-progress">
+            <div class="monthly-progress-heading">
+                <strong>Monthly Goal Achievement</strong>
+                <strong id="monthlyGoalPercentage">0%</strong>
+            </div>
+
+            <div class="monthly-progress-track">
+                <div
+                    id="monthlyGoalBar"
+                    class="monthly-progress-fill"
+                ></div>
+            </div>
+
+            <p id="monthlyGoalMessage">
+                Your monthly study performance will appear here.
+            </p>
+        </div>
+
+    </div>
+</div>
+<!-- MONTHLY PERFORMANCE COMPARISON -->
+<div class="monthly-comparison">
+    <h3>Month-to-Month Performance</h3>
+    <p>Compare your study activity with the previous month.</p>
+
+    <div class="comparison-grid">
+        <div class="comparison-stat">
+            <span>📚</span>
+            <h4 id="currentMonthTopics">0</h4>
+            <p>Selected Month</p>
+        </div>
+
+        <div class="comparison-stat">
+            <span>📖</span>
+            <h4 id="previousMonthTopics">0</h4>
+            <p>Previous Month</p>
+        </div>
+
+        <div class="comparison-stat">
+            <span>📈</span>
+            <h4 id="monthlyChange">0%</h4>
+            <p>Change in Study Activity</p>
+        </div>
+    </div>
+
+    <p id="monthlyComparisonMessage">
+        Your month-to-month comparison will appear here.
+    </p>
+</div>
+<!-- END MONTHLY PERFORMANCE COMPARISON -->
+ <!-- END MONTHLY STUDY REPORT -->
+<!-- STUDY ACHIEVEMENTS -->
+<div class="achievements-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Study Achievements</h2>
+            <p>Celebrate your learning milestones and consistency.</p>
+        </div>
+    </div>
+
+    <div class="achievements-summary">
+        <h3><span id="earnedBadges">0</span> / 5 Badges Earned</h3>
+        <p>Keep studying to unlock more achievements!</p>
+    </div>
+
+    <div class="achievements-grid">
+
+        <div class="achievement-card" id="badgeFirstFive">
+            <span class="achievement-icon">🌱</span>
+            <h4>Getting Started</h4>
+            <p>Complete 5 study topics.</p>
+            <span class="achievement-status">Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge25Topics">
+            <span class="achievement-icon">📚</span>
+            <h4>Knowledge Builder</h4>
+            <p>Complete 25 study topics.</p>
+            <span class="achievement-status">Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge50Topics">
+            <span class="achievement-icon">🏆</span>
+            <h4>Microbiology Scholar</h4>
+            <p>Complete 50 study topics.</p>
+            <span class="achievement-status">Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badgeSevenDays">
+            <span class="achievement-icon">🔥</span>
+            <h4>7-Day Streak</h4>
+            <p>Study for 7 consecutive days.</p>
+            <span class="achievement-status">Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badgeThirtyDays">
+            <span class="achievement-icon">👑</span>
+            <h4>30-Day Streak</h4>
+            <p>Study for 30 consecutive days.</p>
+            <span class="achievement-status">Locked</span>
+        </div>
+
+    </div>
+</div>
+<!-- END STUDY ACHIEVEMENTS -->
+ <!-- QUESTION OF THE DAY -->
+<div class="question-day-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Question of the Day</h2>
+            <p>Test your medical microbiology knowledge every day.</p>
+        </div>
+    </div>
+
+    <div class="question-day-card">
+
+        <div class="question-day-header">
+            <div>
+                <span class="question-day-label">🧠 DAILY CHALLENGE</span>
+                <p id="dailyQuestionDate">Today's challenge</p>
+            </div>
+
+            <span class="question-day-icon">❓</span>
+        </div>
+
+        <h3 id="dailyQuestion">
+            Your daily microbiology question will appear here.
+        </h3>
+
+        <div id="dailyOptions" class="daily-options">
+            <!-- Answer options will be generated by JavaScript -->
+        </div>
+
+        <button id="submitDailyAnswer" class="primary-btn">
+            Submit Answer
+        </button>
+
+        <div id="dailyQuestionFeedback" class="daily-question-feedback">
+            Choose your answer and submit it to see the explanation.
+        </div>
+
+    </div>
+
+</div>
+<!-- END QUESTION OF THE DAY -->
+<!-- ACHIEVEMENT NOTIFICATION -->
+<div id="achievementNotification" class="achievement-notification">
+    <span id="notificationIcon">🏆</span>
+
+    <div>
+        <h4 id="notificationTitle">Achievement Unlocked!</h4>
+        <p id="notificationMessage">
+            Congratulations! You earned a new badge.
+        </p>
+    </div>
+
+    <button
+        type="button"
+        id="closeAchievementNotification"
+        aria-label="Close notification"
+    >
+        ×
+    </button>
+</div>
+<!-- END ACHIEVEMENT NOTIFICATION -->
+
+
+<!-- TOPIC SEARCH -->
+<div class="topic-search-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Find a Study Topic</h2>
+            <p>Search across all medical microbiology subjects.</p>
+        </div>
+    </div>
+
+    <div class="topic-search-box">
+        <input
+            type="text"
+            id="topicSearchInput"
+            placeholder="Search topics, e.g. HIV, Malaria, Tuberculosis..."
+            autocomplete="off"
+        >
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div id="topicSearchResults" class="topic-search-results">
+        <p>Start typing to find a study topic.</p>
+    </div>
+
+</div>
+<!-- END TOPIC SEARCH -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore study modules</h2>
+                        <p>Choose a microbiology discipline to begin.</p>
+                    </div>
+                </div>
+
+                <div id="subjectGrid" class="subject-grid"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Continue your learning</h2>
+                        <p>Pick up where you left off.</p>
+                    </div>
+                </div>
+
+                
+<div id="recentTopics" class="recent-box">
+    No recently studied topics yet.
+</div>
+
+<!-- BACKUP AND RESTORE -->
+<div class="backup-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Backup & Restore</h2>
+            <p>Keep your study progress safe and recover it whenever needed.</p>
+        </div>
+    </div>
+
+    <div class="backup-card">
+
+        <div class="backup-icon">🛡️</div>
+
+        <div class="backup-content">
+            <h3>Protect Your Learning Progress</h3>
+
+            <p>
+                Save your completed topics, bookmarks, examination
+                history, flashcard progress, achievements and study
+                statistics in a backup file.
+            </p>
+
+            <div class="backup-actions">
+                <button id="exportBackupBtn" class="primary-btn">
+                    ↓ Download Backup
+                </button>
+
+                <label for="importBackupInput" class="secondary-btn">
+                    ↑ Choose Backup File
+                </label>
+
+                <input
+                    type="file"
+                    id="importBackupInput"
+                    accept=".json,application/json"
+                    hidden
+                >
+            </div>
+
+            <p id="backupFeedback" class="backup-feedback">
+                Your backup will be saved as a JSON file.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+<!-- END BACKUP AND RESTORE -->
+
+</section>
+
+
+
+            <!-- SUBJECT / NOTES PAGE -->
+            <section id="notesPage" class="page hidden">
+
+                <button id="backHome" class="back-btn">
+                    ← Back to dashboard
+                </button>
+
+                <div class="notes-layout">
+
+                    <aside class="topic-sidebar">
+                        <h3 id="subjectTitle">Subject</h3>
+                        <p>STUDY TOPICS</p>
+                        <div id="topicList"></div>
+                    </aside>
+
+                    <article class="notes-content">
+
+                        <div class="notes-toolbar">
+                            <span id="topicCategory">MICROBIOLOGY</span>
+                            <button id="bookmarkBtn" class="bookmark-btn">
+                                ☆ Bookmark
+                            </button>
+                        </div>
+
+<div class="reading-progress-container">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+</div>
+
+<p id="readingProgressText" class="reading-progress-label">0% read</p>
+
+<div id="noteContent">
+    <h1>Select a topic</h1>
+</div>
+                        <div class="notes-actions">
+                            <button id="completeBtn" class="primary-btn">
+                                Mark as completed
+                            </button>
+
+                            <button id="nextTopicBtn" class="secondary-btn">
+                                Next topic →
+                            </button>
+                        </div>
+
+                    </article>
+                </div>
+
+            </section>
+
+
+            <!-- BOOKMARKS PAGE -->
+            <section id="bookmarksPage" class="page hidden">
+                <h1>My Bookmarks</h1>
+                <p class="page-description">
+                    Topics you have saved for future revision.
+                </p>
+                <div id="bookmarkList"></div>
+            </section>
+
+
+        
+<!-- QUIZ PAGE -->
+<section id="quizPage" class="page hidden">
+
+    <h1>Examination Centre</h1>
+    <p class="page-description">
+        Test your knowledge, practise MCQs and track your examination performance.
+    </p>
+
+    <!-- EXAMINATION SETUP -->
+    <div id="examSetup" class="quiz-card exam-setup-card">
+
+        <h2>Prepare for your examination</h2>
+        <p>Select your examination preferences before you begin.</p>
+
+        <div class="exam-setting">
+            <label for="examSubject">Select subject</label>
+  <select id="examSubject">
+    <option value="all">All Subjects</option>
+    <option value="virology">Virology</option>
+    <option value="bacteriology">Bacteriology</option>
+     <option value="mycology">Mycology</option>
+     <option value="parasitology">Parasitology</option>
+</select>
+<small>Select the subject you want to practise.</small>
+        </div>
+
+        <div class="exam-setting">
+            <label for="examQuestionCount">Number of questions</label>
+            <select id="examQuestionCount">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+                <option value="25">All 25 Questions</option>
+            </select>
+        </div>
+
+        <div class="exam-setting">
+            <label>Examination mode</label>
+
+            <div class="exam-mode-options">
+                <label>
+                    <input type="radio" name="examMode" value="untimed" checked>
+                    Untimed practice
+                </label>
+
+                <label>
+                    <input type="radio" name="examMode" value="timed">
+                    Timed examination
+                </label>
+            </div>
+        </div>
+
+        <div class="exam-setting" id="examDurationSetting">
+            <label for="examDuration">Examination duration</label>
+            <select id="examDuration">
+                <option value="10">10 minutes</option>
+                <option value="15" selected>15 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+            </select>
+        </div>
+
+        <button id="startExam" class="primary-btn">
+            Start Examination →
+        </button>
+
+        <p id="examSetupFeedback"></p>
+
+    </div>
+
+<!-- EXAMINATION HISTORY -->
+<div id="examHistory" class="quiz-card exam-history-card">
+
+    <h2>My Examination History</h2>
+    <p>Review your previous examination attempts and track your progress.</p>
+
+    <div id="examStatistics" class="exam-statistics"></div>
+
+<div class="exam-performance-section">
+    <h3>Performance Progress</h3>
+    <p>Track your scores across your recent examinations.</p>
+    <div id="examPerformanceChart"></div>
+</div>
+
+
+    <div id="examHistoryList"></div>
+
+</div>
+
+
+    <!-- EXAMINATION WORKSPACE -->
+    <div id="examWorkspace" class="hidden">
+
+        <div class="quiz-card">
+            <div id="quizContent"></div>
+
+            <button id="nextQuestion" class="primary-btn">
+                Next question →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FLASHCARD CENTRE -->
+<section id="flashcardsPage" class="page hidden">
+
+    <h1>Flashcard Centre</h1>
+
+    <p class="page-description">
+        Test your memory, revise important microbiology concepts
+        and strengthen your understanding through active recall.
+    </p>
+
+    <!-- FLASHCARD STATISTICS -->
+    <div class="flashcard-statistics">
+        <div class="flashcard-stat-card">
+            <span>TOTAL CARDS</span>
+            <h2 id="totalFlashcards">0</h2>
+        </div>
+
+        <div class="flashcard-stat-card">
+            <span>REVIEWED</span>
+            <h2 id="reviewedFlashcards">0</h2>
+        </div>
+
+        <div class="flashcard-stat-card">
+            <span>MASTERED</span>
+            <h2 id="masteredFlashcards">0</h2>
+        </div>
+    </div>
+
+  
+<!-- FLASHCARD FILTERS -->
+<div class="quiz-card flashcard-controls">
+
+    <h2>Choose your revision deck</h2>
+
+    <div class="flashcard-subject-selector">
+        <label for="flashcardSubject">Select subject</label>
+
+        <select id="flashcardSubject">
+            <option value="virology">Virology</option>
+            <option value="bacteriology">Bacteriology</option>
+            <option value="mycology">Mycology</option>
+            <option value="parasitology">Parasitology</option>
+            <option value="all">All Subjects</option>
+        </select>
+    </div>
+
+    <button id="startFlashcards" class="primary-btn">
+        Start Revising →
+    </button>
+
+</div>
+
+    <!-- FLASHCARD STUDY AREA -->
+    <div id="flashcardStudyArea" class="hidden">
+
+        <div class="flashcard-progress">
+            <span id="flashcardCounter">Card 1 of 1</span>
+            <span id="flashcardProgressText">0% completed</span>
+        </div>
+
+        <div id="flashcard" class="flashcard">
+            <div id="flashcardContent">
+                <p>Click Start Revising to begin.</p>
+            </div>
+        </div>
+
+        <button id="flipFlashcard" class="secondary-btn">
+            Reveal Answer
+        </button>
+
+        <div id="flashcardRating" class="flashcard-rating hidden">
+            <p>How well did you remember this card?</p>
+
+            <button data-rating="difficult" class="flashcard-difficult">
+                Difficult
+            </button>
+
+            <button data-rating="good" class="flashcard-good">
+                Good
+            </button>
+
+            <button data-rating="easy" class="flashcard-easy">
+                Easy
+            </button>
+        </div>
+
+<button id="previousFlashcard" class="secondary-btn hidden">
+    ← Previous Card
+</button>
+
+        <button id="nextFlashcard" class="primary-btn hidden">
+            Next Card →
+        </button>
+
+    </div>
+
+    <div id="flashcardFeedback"></div>
+
+</section>
+
+<!-- STUDY TIMER PAGE -->
+<section id="studyTimerPage" class="page hidden">
+
+    <h1>Study Timer & Focus Mode</h1>
+
+    <p class="page-description">
+        Manage your study time, take refreshing breaks
+        and build consistent study habits.
+    </p>
+
+    <!-- DAILY FOCUS STATISTICS -->
+    <div class="flashcard-statistics">
+
+        <div class="flashcard-stat-card">
+            <span>FOCUS TIME TODAY</span>
+            <h2 id="dailyFocusMinutes">0 min</h2>
+        </div>
+
+        <div class="flashcard-stat-card">
+            <span>COMPLETED SESSIONS</span>
+            <h2 id="completedFocusSessions">0</h2>
+        </div>
+
+        <div class="flashcard-stat-card">
+            <span>DAILY FOCUS GOAL</span>
+            <h2 id="focusGoalDisplay">120 min</h2>
+        </div>
+
+    </div>
+
+    <!-- TIMER SETTINGS -->
+    <div class="quiz-card timer-settings">
+
+        <h2>Choose your session</h2>
+
+        <div class="timer-session-options">
+
+            <button class="timer-mode-btn active"
+                    data-duration="25"
+                    data-mode="study">
+                📚 Study
+                <strong>25 min</strong>
+            </button>
+
+            <button class="timer-mode-btn"
+                    data-duration="5"
+                    data-mode="shortBreak">
+                ☕ Short Break
+                <strong>5 min</strong>
+            </button>
+
+            <button class="timer-mode-btn"
+                    data-duration="15"
+                    data-mode="longBreak">
+                🌿 Long Break
+                <strong>15 min</strong>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TIMER DISPLAY -->
+    <div class="study-timer-card">
+
+     <div id="timerModeLabel">⏱️ Study Session</div>   
+
+        <div id="studyTimerDisplay">25:00</div>
+
+        <div class="timer-progress-track">
+            <div id="timerProgressBar"></div>
+        </div>
+
+        <div class="timer-controls">
+
+            <button id="startTimerBtn" class="primary-btn">
+                ▶ Start
+            </button>
+
+            <button id="pauseTimerBtn" class="secondary-btn" disabled>
+                ⏸ Pause
+            </button>
+
+            <button id="resetTimerBtn" class="secondary-btn">
+                ↻ Reset
+            </button>
+
+        </div>
+
+        <p id="timerStatus">
+            Ready to begin your study session?
+        </p>
+
+    </div>
+
+    <!-- FOCUS MODE -->
+    <div class="quiz-card focus-mode-card">
+
+        <h2>Focus Mode</h2>
+
+        <p>
+            Reduce distractions and concentrate on your learning.
+        </p>
+
+        <button id="focusModeBtn" class="primary-btn">
+            🎯 Enter Focus Mode
+        </button>
+
+        <p id="focusModeStatus">
+            Focus Mode is currently off.
+        </p>
+
+    </div>
+
+    <!-- DAILY FOCUS GOAL -->
+    <div class="quiz-card focus-goal-card">
+
+        <h2>Daily Focus Goal</h2>
+
+        <p>Set how many minutes you want to study each day.</p>
+
+        <label for="focusGoalInput">
+            Daily goal in minutes
+        </label>
+
+        <input
+            type="number"
+            id="focusGoalInput"
+            min="15"
+            max="720"
+            value="120"
+        >
+
+        <button id="saveFocusGoalBtn" class="primary-btn">
+            Save Goal
+        </button>
+
+        <p id="focusGoalFeedback"></p>
+
+    </div>
+
+</section>
+<!-- END STUDY TIMER PAGE -->
+
+
+        </section>
+
+       <footer>
+    <h3>MedMicro Study Hub</h3>
+
+    <p class="footer-creator">
+        Created and developed by <strong>CHRISPINUS OBUBA</strong>
+    </p>
+
+    <p>Medical Microbiology Learning Platform</p>
+
+    <small>
+        © 2026 CHRISPINUS OBUBA. All rights reserved.
+        For educational purposes. Use current clinical guidelines in patient care.
+    </small>
+</footer>
+
+    </main>
+
+</div>
+
+<script src="virology-library.js"></script>
+<script src="bacteriology-library.js"></script>
+<script src="mycology-library.js"></script>
+<script src="parasitology-library.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

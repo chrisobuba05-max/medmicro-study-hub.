@@ -1,0 +1,4540 @@
+
+:root {
+    --navy: #102c46;
+    --blue: #1684b8;
+    --light-blue: #eaf5fb;
+    --background: #f4f7fb;
+    --text: #25364a;
+    --muted: #718096;
+    --white: #ffffff;
+    --border: #e4eaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.brand-icon {
+    background: var(--blue);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 21px;
+}
+
+.brand small {
+    color: #9bb6cb;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.nav-heading {
+    color: #8fa9bd;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 20px 10px 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #d7e4ed;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #214b69;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px;
+    color: #9bb6cb;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.topbar-title h3 {
+    font-size: 17px;
+}
+
+.topbar-title small {
+    color: var(--muted);
+}
+
+.student-label {
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 22px;
+}
+
+.content-area {
+    padding: 30px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.page.hidden {
+    display: none;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #103b5a, #187eac);
+    color: white;
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: #b9e4f6;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome-banner h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    max-width: 570px;
+    color: #d8ebf5;
+    line-height: 1.7;
+}
+
+.banner-icon {
+    font-size: 85px;
+}
+
+.primary-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #086b9c;
+}
+
+.secondary-btn,
+.back-btn {
+    background: var(--light-blue);
+    color: var(--navy);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-card span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: var(--navy);
+    margin: 8px 0;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+/* SUBJECTS */
+
+.section-heading {
+    margin: 30px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.section-heading p,
+.page-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.subject-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #102c4610;
+}
+
+.subject-card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subject-card button {
+    margin-top: 18px;
+    border: none;
+    background: var(--light-blue);
+    color: #086b9c;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.subject-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.recent-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* NOTES AREA */
+
+.notes-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.topic-sidebar,
+.notes-content,
+.quiz-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.topic-sidebar h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.topic-sidebar p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.topic-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.topic-button:hover,
+.topic-button.active {
+    background: var(--light-blue);
+    color: #0873a5;
+}
+
+.notes-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 17px;
+    margin-bottom: 25px;
+}
+
+.notes-toolbar span {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.bookmark-btn {
+    background: #fff7df;
+    border: none;
+    color: #916a0b;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.notes-content h1 {
+    color: var(--navy);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.notes-content h2 {
+    color: #116b98;
+    margin: 25px 0 10px;
+    font-size: 20px;
+}
+
+.notes-content h3 {
+    margin: 17px 0 8px;
+}
+
+.notes-content p,
+.notes-content li {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.notes-content ul,
+.notes-content ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.info-box {
+    background: var(--light-blue);
+    padding: 17px;
+    border-left: 4px solid var(--blue);
+    margin: 20px 0;
+    border-radius: 5px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.revision-box {
+    background: #fff8e8;
+    border-left: 4px solid #e5a52e;
+    padding: 17px;
+    border-radius: 5px;
+    margin-top: 25px;
+}
+
+.revision-box h3 {
+    color: #926411;
+}
+
+.notes-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.notes-actions .primary-btn {
+    margin-top: 0;
+}
+
+/* QUIZ AND BOOKMARKS */
+
+.quiz-card {
+    margin-top: 25px;
+    max-width: 750px;
+}
+
+.quiz-option {
+    display: block;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.quiz-option:hover {
+    background: var(--light-blue);
+}
+
+.quiz-option.correct {
+    border-color: #26965c;
+    background: #e7f8ed;
+}
+
+.quiz-option.incorrect {
+    border-color: #d84c4c;
+    background: #fff0f0;
+}
+
+.saved-topic {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.saved-topic button {
+    border: none;
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 9px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: fixed;
+        z-index: 10;
+        height: 100vh;
+        left: -260px;
+        transition: 0.3s;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 15px;
+        gap: 12px;
+    }
+
+    .student-label {
+        display: none;
+    }
+
+    .content-area {
+        padding: 16px;
+    }
+
+    .subject-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 23px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+}
+
+/* =========================================
+   MEDMICRO STUDY HUB
+   CREATOR BRANDING
+   Created and developed by CHRISPINUS OBUBA
+========================================= */
+
+/* Creator name in the sidebar */
+.creator-label {
+    display: block;
+    margin-top: 7px;
+    color: #38bdf8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Dashboard welcome banner */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #102c46, #155e75);
+    border-radius: 18px;
+    padding: 38px;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 45, 70, 0.15);
+}
+
+/* Welcome heading */
+.welcome-banner h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 12px 0;
+    line-height: 1.3;
+}
+
+/* Creator's name */
+.creator-name {
+    color: #7dd3fc;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 18px 0 4px;
+}
+
+/* Creator's professional title */
+.creator-role {
+    color: #bae6fd;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+/* Welcome description */
+.welcome-banner p:not(.eyebrow):not(.creator-role) {
+    color: #e0f2fe;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* Welcome eyebrow */
+.welcome-banner .eyebrow {
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Microscope illustration */
+.banner-icon {
+    font-size: 100px;
+    opacity: 0.9;
+}
+
+/* Main action button */
+.welcome-banner .primary-btn {
+    margin-top: 18px;
+}
+
+/* Professional footer */
+footer {
+    margin-top: 45px;
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+footer h3 {
+    color: #102c46;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+footer .footer-creator {
+    color: #155e75;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+footer .footer-creator strong {
+    color: #102c46;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    margin: 7px 0;
+}
+
+footer small {
+    display: block;
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 11px;
+}
+
+/* Mobile-friendly creator branding */
+@media (max-width: 600px) {
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .creator-name {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .banner-icon {
+        font-size: 65px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - MOBILE RESPONSIVENESS UPGRADE
+========================================= */
+
+/* Prevent unwanted horizontal scrolling */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    min-width: 0;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+/* Make the sidebar independently scrollable */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+/* Improve notes and tables */
+.notes-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notes-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: normal;
+}
+
+.notes-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.notes-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.notes-content code {
+    overflow-wrap: anywhere;
+}
+
+/* Improve touch interaction */
+.nav-link,
+.topic-button,
+.primary-btn,
+.secondary-btn,
+.back-btn,
+.bookmark-btn {
+    min-height: 42px;
+}
+
+/* TABLET SCREENS */
+@media (max-width: 950px) {
+    .content-area {
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-sidebar {
+        max-height: 350px;
+        overflow-y: auto;
+    }
+}
+
+/* MOBILE SCREENS */
+@media (max-width: 650px) {
+    .sidebar {
+        width: 250px;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        height: 100dvh;
+        z-index: 1000;
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+        font-size: 25px;
+        padding: 8px;
+        color: #102c46;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .topbar-title {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar-title h3 {
+        font-size: 15px;
+    }
+
+    .topbar-title small {
+        font-size: 11px;
+    }
+
+    .student-label {
+        display: none;
+    }
+
+    .content-area {
+        padding: 14px;
+    }
+
+    .welcome-banner {
+        padding: 23px 18px;
+        border-radius: 13px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .creator-name {
+        font-size: 19px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .creator-role {
+        font-size: 11px;
+    }
+
+    .welcome-banner p {
+        font-size: 13px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    /* Two compact statistics columns */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0 25px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .stat-card span {
+        font-size: 9px;
+    }
+
+    /* Single-column subject cards */
+    .subject-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .notes-content,
+    .topic-sidebar,
+    .quiz-card {
+        padding: 16px;
+    }
+
+    .notes-content h1 {
+        font-size: 23px;
+    }
+
+    .notes-content h2 {
+        font-size: 18px;
+    }
+
+    .notes-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .notes-actions {
+        flex-direction: column;
+    }
+
+    .notes-actions button {
+        width: 100%;
+    }
+
+    .saved-topic {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    footer {
+        padding: 22px 12px;
+        margin-top: 25px;
+    }
+
+    footer h3 {
+        font-size: 18px;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+    .content-area {
+        padding: 10px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 19px 15px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 22px;
+    }
+
+    .creator-name {
+        font-size: 17px;
+    }
+
+    .topbar-title h3 {
+        font-size: 13px;
+    }
+}
+
+/* MEDMICRO MAIN BRAND LOGO */
+
+.logo-container {
+    background: #ffffff;
+    border: 1px solid #e4eaf0;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.main-logo {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Mobile logo adjustments */
+@media (max-width: 650px) {
+    .logo-container {
+        padding: 8px;
+        margin-bottom: 15px;
+    }
+
+    .main-logo {
+        max-width: 100%;
+    }
+}
+
+/* =====================================
+   STUDENT LEARNING PROGRESS PANEL
+===================================== */
+
+.progress-section {
+    margin: 28px 0;
+}
+
+.progress-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf0;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(16, 44, 70, 0.04);
+}
+
+.progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.progress-label {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.progress-top h2 {
+    color: #12324d;
+    font-size: 32px;
+    margin: 7px 0 0;
+}
+
+.progress-icon {
+    font-size: 32px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e8eef3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #168bb8, #16a085);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.progress-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.progress-details strong {
+    color: #12324d;
+    font-size: 22px;
+}
+
+.progress-details span {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .progress-card {
+        padding: 18px;
+    }
+
+    .progress-top h2 {
+        font-size: 27px;
+    }
+}
+
+/* ======================================
+   DAILY STUDY GOALS AND STREAKS
+====================================== */
+
+.study-goals-section {
+    margin: 30px 0;
+}
+
+.study-goals-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.study-goal-card,
+.study-streak-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.study-goal-card h3 {
+    color: #172b4d;
+    margin: 10px 0;
+}
+
+.study-goal-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.goal-icon {
+    font-size: 30px;
+}
+
+.goal-setting {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.goal-setting input {
+    width: 85px;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.goal-setting button {
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+.goal-setting button:hover {
+    background: #115e59;
+}
+
+.daily-progress {
+    margin-top: 20px;
+}
+
+.daily-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#dailyGoalBar {
+    width: 0%;
+    height: 100%;
+    background: #0f9f83;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.daily-progress p {
+    margin-top: 10px;
+}
+
+.study-streak-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.streak-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.streak-item > span {
+    font-size: 38px;
+}
+
+.streak-item h2 {
+    font-size: 30px;
+    color: #0f766e;
+    margin: 0;
+}
+
+.streak-item p {
+    color: #64748b;
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.streak-divider {
+    height: 1px;
+    background: #e5eaf0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+    .study-goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .study-goal-card,
+    .study-streak-card {
+        padding: 20px;
+    }
+}
+
+
+/* ======================================
+   WEEKLY STUDY CALENDAR
+====================================== */
+
+.weekly-calendar-section {
+    margin: 30px 0;
+}
+
+.weekly-calendar-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.weekly-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.weekly-calendar-header h3 {
+    color: #172b4d;
+    margin: 0 0 6px;
+}
+
+.weekly-calendar-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.calendar-icon {
+    font-size: 32px;
+}
+
+.weekly-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 12px 5px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+}
+
+.calendar-day.today {
+    border: 2px solid #0f9f83;
+    background: #ecfdf5;
+}
+
+.calendar-day .day-name {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.calendar-day .day-date {
+    display: block;
+    color: #172b4d;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.calendar-day .day-activity {
+    height: 55px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.calendar-day .activity-bar {
+    width: 65%;
+    min-height: 5px;
+    background: #cbd5e1;
+    border-radius: 6px;
+    transition: height 0.3s ease;
+}
+
+.calendar-day .activity-bar.active {
+    background: #0f9f83;
+}
+
+.calendar-day .day-count {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.inactive {
+    background: #cbd5e1;
+}
+
+.legend-dot.active {
+    background: #0f9f83;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+    .weekly-calendar-card {
+        padding: 15px 10px;
+    }
+
+    .weekly-calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 10px 2px;
+    }
+
+    .calendar-day .day-name {
+        font-size: 10px;
+    }
+
+    .calendar-day .day-date {
+        font-size: 12px;
+    }
+
+    .calendar-day .day-count {
+        font-size: 10px;
+    }
+}
+/* TOPIC SEARCH */
+.topic-search-section {
+    margin: 30px 0;
+}
+
+.topic-search-container {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.topic-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.topic-search-input:focus {
+    border-color: #0f9f83;
+    box-shadow: 0 0 0 3px rgba(15, 159, 131, 0.1);
+}
+
+.topic-search-results {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-search-result {
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topic-search-result:hover {
+    background: #ecfdf5;
+    border-color: #0f9f83;
+}
+
+.topic-search-result h4 {
+    margin: 0 0 5px;
+    color: #172b4d;
+    font-size: 15px;
+}
+
+.topic-search-result p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.topic-search-empty {
+    color: #64748b;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+@media (max-width: 650px) {
+    .topic-search-container {
+        padding: 15px;
+    }
+
+    .topic-search-input {
+        font-size: 14px;
+    }
+}
+
+/* MONTHLY STUDY REPORT */
+.monthly-report-section {
+    margin: 30px 0;
+}
+
+.monthly-report-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.monthly-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.monthly-report-header h3 {
+    color: #172b4d;
+    margin: 0 0 6px;
+}
+
+.monthly-report-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.monthly-report-icon {
+    font-size: 32px;
+}
+
+.month-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.month-selector label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.month-selector input {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.monthly-report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.monthly-stat {
+    background: #f8fafc;
+    padding: 20px 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e5eaf0;
+}
+
+.monthly-stat span {
+    font-size: 25px;
+}
+
+.monthly-stat h3 {
+    color: #0f9f83;
+    font-size: 27px;
+    margin: 10px 0 5px;
+}
+
+.monthly-stat p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.monthly-report-progress {
+    margin-top: 25px;
+}
+
+.monthly-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #334155;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.monthly-progress-track {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.monthly-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #0f9f83;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.monthly-report-progress p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+    .monthly-report-card {
+        padding: 16px;
+    }
+
+    .monthly-report-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .monthly-stat {
+        padding: 15px;
+    }
+}
+/* MONTHLY PERFORMANCE COMPARISON */
+
+.monthly-comparison {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+}
+
+.monthly-comparison h3 {
+    color: #172b4d;
+    margin-bottom: 6px;
+}
+
+.monthly-comparison > p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.comparison-stat {
+    background: #ffffff;
+    padding: 18px 12px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.comparison-stat span {
+    font-size: 24px;
+}
+
+.comparison-stat h4 {
+    color: #0f9f83;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.comparison-stat p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+#monthlyComparisonMessage {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* STUDY ACHIEVEMENTS */
+
+.achievements-section {
+    margin: 30px 0;
+}
+
+.achievements-summary {
+    background: #eefbf7;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccefe4;
+}
+
+.achievements-summary h3 {
+    color: #0f766e;
+    margin-bottom: 6px;
+}
+
+.achievements-summary p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.achievement-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    padding: 22px 15px;
+    text-align: center;
+    transition: 0.3s ease;
+    opacity: 0.6;
+}
+
+.achievement-card.unlocked {
+    opacity: 1;
+    border-color: #0f9f83;
+    background: #f0fdf9;
+    box-shadow: 0 4px 12px rgba(15, 159, 131, 0.08);
+}
+
+.achievement-icon {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.achievement-card h4 {
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.achievement-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.achievement-status {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.achievement-card.unlocked .achievement-status {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+@media (max-width: 650px) {
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ACHIEVEMENT UNLOCK NOTIFICATION */
+
+.achievement-notification {
+    display: none;
+    align-items: center;
+    gap: 15px;
+    background: #ecfdf5;
+    border: 1px solid #0f9f83;
+    border-left: 5px solid #0f9f83;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.achievement-notification.show {
+    display: flex;
+}
+
+#notificationIcon {
+    font-size: 32px;
+}
+
+.achievement-notification h4 {
+    color: #0f766e;
+    margin: 0 0 5px;
+}
+
+.achievement-notification p {
+    color: #475569;
+    font-size: 13px;
+    margin: 0;
+}
+
+#closeAchievementNotification {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ========================================
+   EXAMINATION CENTRE
+======================================== */
+
+.exam-setup-card {
+    max-width: 750px;
+    margin-top: 25px;
+    padding: 30px;
+}
+
+.exam-setup-card h2 {
+    color: #102c46;
+    margin-bottom: 10px;
+}
+
+.exam-setup-card > p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.exam-setting {
+    margin-bottom: 24px;
+}
+
+.exam-setting > label {
+    display: block;
+    font-weight: 600;
+    color: #25364a;
+    margin-bottom: 10px;
+}
+
+.exam-setting select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e4eaf0;
+    border-radius: 8px;
+    background: #fff;
+    color: #25364a;
+    font-size: 15px;
+    outline: none;
+}
+
+.exam-setting select:focus {
+    border-color: #1684b8;
+    box-shadow: 0 0 0 3px rgba(22, 132, 184, 0.1);
+}
+
+.exam-setting small {
+    display: block;
+    margin-top: 8px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.exam-mode-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.exam-mode-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border: 1px solid #e4eaf0;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #25364a;
+    flex: 1;
+    min-width: 180px;
+}
+
+.exam-mode-options label:has(input:checked) {
+    border-color: #1684b8;
+    background: #eaf5fb;
+}
+
+.exam-mode-options input {
+    accent-color: #1684b8;
+}
+
+#startExam {
+    width: 100%;
+    margin-top: 8px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#examSetupFeedback {
+    margin-top: 12px;
+    color: #d9534f;
+    font-size: 14px;
+}
+
+/* Examination workspace */
+
+#examWorkspace {
+    margin-top: 25px;
+}
+
+#examWorkspace .quiz-card {
+    max-width: 750px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .exam-setup-card {
+        padding: 20px;
+    }
+
+    .exam-mode-options {
+        flex-direction: column;
+    }
+
+    .exam-mode-options label {
+        min-width: 100%;
+    }
+}
+
+/* EXAMINATION TIMER AND RESULTS */
+
+#examTimer {
+    font-weight: 700;
+    color: #1684b8;
+    margin-bottom: 15px;
+}
+
+.exam-results {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.exam-results h2 {
+    color: #102c46;
+    margin-bottom: 12px;
+}
+
+.exam-result-score {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1684b8;
+    margin: 20px 0 5px;
+}
+
+.exam-results h3 {
+    font-size: 28px;
+    margin: 5px 0 15px;
+    color: #102c46;
+}
+
+.exam-results p {
+    line-height: 1.8;
+    color: #718096;
+}
+
+/* ========================================
+   EXAMINATION HISTORY
+======================================== */
+
+.exam-history-card {
+    max-width: 750px;
+    margin-top: 25px;
+    padding: 25px;
+}
+
+.exam-history-card h2 {
+    color: #102c46;
+    margin-bottom: 8px;
+}
+
+.exam-history-card > p {
+    color: #718096;
+    margin-bottom: 20px;
+}
+
+.exam-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.exam-stat-card {
+    background: #eaf5fb;
+    padding: 16px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.exam-stat-card strong {
+    display: block;
+    font-size: 24px;
+    color: #1684b8;
+    margin-bottom: 5px;
+}
+
+.exam-stat-card span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.exam-history-item {
+    padding: 16px;
+    border: 1px solid #e4eaf0;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.exam-history-item h3 {
+    color: #102c46;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.exam-history-item p {
+    color: #718096;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.exam-history-empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: #718096;
+    background: #f4f7fb;
+    border-radius: 8px;
+}
+
+@media (max-width: 500px) {
+    .exam-statistics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   EXAMINATION PERFORMANCE CHART
+======================================== */
+
+.exam-performance-section {
+    margin: 30px 0;
+}
+
+.exam-performance-section h3 {
+    color: #102c46;
+    margin-bottom: 8px;
+}
+
+.exam-performance-section > p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.exam-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    min-height: 240px;
+    padding: 20px 10px 10px;
+    background: #f4f7fb;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.exam-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 55px;
+    flex: 1;
+    height: 210px;
+}
+
+.exam-chart-score {
+    color: #1684b8;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.exam-chart-track {
+    width: 32px;
+    height: 140px;
+    display: flex;
+    align-items: flex-end;
+    background: #e4eaf0;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+}
+
+.exam-chart-bar {
+    width: 100%;
+    background: #1684b8;
+    border-radius: 5px 5px 0 0;
+    transition: height 0.4s ease;
+}
+
+.exam-chart-label {
+    margin-top: 8px;
+    color: #25364a;
+    font-size: 11px;
+}
+
+.exam-chart-column small {
+    color: #718096;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* ========================================
+   FLASHCARD CENTRE
+======================================== */
+
+.flashcard-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.flashcard-stat-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf0;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.flashcard-stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.flashcard-stat-card h2 {
+    color: #1684b8;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.flashcard-controls {
+    margin: 25px 0;
+}
+
+.flashcard-filter {
+    margin: 20px 0;
+}
+
+.flashcard-filter label {
+    display: block;
+    margin-bottom: 8px;
+    color: #25364a;
+    font-weight: 600;
+}
+
+.flashcard-filter select {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #d5dee8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #25364a;
+    font-size: 14px;
+}
+
+.flashcard-progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 25px 0 15px;
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flashcard {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: #ffffff;
+    border: 2px solid #1684b8;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.flashcard:hover {
+    transform: translateY(-3px);
+}
+
+#flashcardContent {
+    width: 100%;
+}
+
+#flashcardContent h2 {
+    color: #102c46;
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+#flashcardContent p {
+    color: #526579;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.flashcard-answer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e4eaf0;
+    color: #1684b8;
+}
+
+#flipFlashcard,
+#nextFlashcard {
+    margin-top: 18px;
+}
+
+.flashcard-rating {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f4f7fb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.flashcard-rating p {
+    color: #25364a;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.flashcard-rating button {
+    padding: 11px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.flashcard-rating button:hover {
+    opacity: 0.8;
+}
+
+.flashcard-difficult {
+    background: #fde8e7;
+    color: #b83232;
+}
+
+.flashcard-good {
+    background: #fff2d6;
+    color: #986500;
+}
+
+.flashcard-easy {
+    background: #dff5e8;
+    color: #187344;
+}
+
+#flashcardFeedback {
+    margin-top: 20px;
+    color: #1684b8;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .flashcard-statistics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .flashcard-stat-card {
+        padding: 16px;
+    }
+
+    .flashcard {
+        min-height: 240px;
+        padding: 22px;
+    }
+
+    #flashcardContent h2 {
+        font-size: 19px;
+    }
+
+    .flashcard-progress {
+        font-size: 11px;
+    }
+
+    .flashcard-rating button {
+        padding: 10px 14px;
+        margin: 4px 2px;
+    }
+}
+
+/* ======================================
+   STUDY TIMER AND FOCUS MODE
+====================================== */
+
+.timer-settings,
+.focus-mode-card,
+.focus-goal-card {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.timer-session-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.timer-mode-btn {
+    padding: 18px;
+    border: 2px solid var(--border-color, #ddd);
+    border-radius: 12px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #333);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.timer-mode-btn strong {
+    font-size: 20px;
+}
+
+.timer-mode-btn:hover,
+.timer-mode-btn.active {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--primary-light, #eff6ff);
+}
+
+.study-timer-card {
+    margin-top: 25px;
+    padding: 40px 20px;
+    border-radius: 20px;
+    text-align: center;
+    background: var(--card-bg, #fff);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#timerModeLabel {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+#studyTimerDisplay {
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 20px 0;
+    color: var(--primary-color, #2563eb);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-progress-track {
+    width: 100%;
+    max-width: 450px;
+    height: 12px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+#timerProgressBar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: var(--primary-color, #2563eb);
+    transition: width 0.5s linear;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.timer-controls button,
+.focus-mode-card button,
+.focus-goal-card button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.timer-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#timerStatus {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--text-secondary, #666);
+}
+
+.focus-mode-card,
+.focus-goal-card {
+    text-align: center;
+}
+
+.focus-mode-card p,
+.focus-goal-card p {
+    margin: 12px 0;
+}
+
+#focusGoalInput {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    margin: 15px auto;
+    padding: 12px;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#focusGoalFeedback {
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+
+/* ======================================
+   FOCUS MODE WITH FLOATING STUDY TIMER
+====================================== */
+
+/* Keep the sidebar available for navigation */
+body.focus-mode-active .topbar {
+    display: none !important;
+}
+
+/* Hide other pages, but allow notes and timer */
+body.focus-mode-active .page:not(#notesPage):not(#studyTimerPage) {
+    display: none !important;
+}
+
+/* Give the notes page the available space */
+body.focus-mode-active #notesPage {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 25px;
+}
+
+/* Keep the timer page floating */
+body.focus-mode-active #studyTimerPage {
+    display: block !important;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 290px;
+    max-width: calc(100vw - 30px);
+    margin: 0;
+    padding: 0;
+    z-index: 99990;
+    pointer-events: none;
+}
+
+/* Hide everything inside the timer page except the timer */
+body.focus-mode-active #studyTimerPage > :not(.study-timer-card) {
+    display: none !important;
+}
+
+/* Compact floating timer */
+body.focus-mode-active .study-timer-card {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    min-height: auto;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+}
+
+/* Smaller timer text */
+body.focus-mode-active #timerModeLabel {
+    font-size: 15px;
+}
+
+body.focus-mode-active #studyTimerDisplay {
+    font-size: 42px;
+    margin: 8px 0;
+}
+
+body.focus-mode-active .timer-controls {
+    display: flex;
+    gap: 6px;
+}
+
+body.focus-mode-active .timer-controls button {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* Floating exit button */
+.focus-exit-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    body.focus-mode-active #studyTimerPage {
+        right: 10px;
+        bottom: 10px;
+        width: 230px;
+    }
+
+    body.focus-mode-active #studyTimerDisplay {
+        font-size: 34px;
+    }
+
+    body.focus-mode-active #notesPage {
+        padding: 12px;
+    }
+}
+
+
+body.focus-mode-active .main-content,
+body.focus-mode-active .content-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+
+body.focus-mode-active #studyTimerPage {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+body.focus-mode-active .focus-mode-card,
+body.focus-mode-active .focus-goal-card,
+body.focus-mode-active .timer-settings {
+    display: none;
+}
+
+body.focus-mode-active .study-timer-card {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body.focus-mode-active #timerModeLabel {
+    font-size: 26px;
+}
+
+body.focus-mode-active #studyTimerDisplay {
+    font-size: clamp(75px, 15vw, 130px);
+}
+
+@media (max-width: 650px) {
+
+    .timer-session-options {
+        grid-template-columns: 1fr;
+    }
+
+    .study-timer-card {
+        padding: 30px 15px;
+    }
+
+    .timer-controls {
+        flex-direction: column;
+    }
+
+    .timer-controls button {
+        width: 100%;
+    }
+
+}
+
+/* FOCUS MODE EXIT BUTTON */
+
+.focus-exit-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.focus-exit-btn:hover {
+    background: #b91c1c;
+}
+/* Fix oversized floating timer in Focus Mode */
+body.focus-mode-active #studyTimerPage {
+    width: 260px !important;
+}
+
+body.focus-mode-active #studyTimerDisplay {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    text-align: center;
+}
+
+body.focus-mode-active .study-timer-card {
+    padding: 15px !important;
+}
+
+body.focus-mode-active .study-timer-card h1,
+body.focus-mode-active .study-timer-card h2,
+body.focus-mode-active .study-timer-card h3 {
+    font-size: 18px !important;
+}
+/* =================================
+   MEDMICRO DARK MODE
+================================= */
+
+body.dark-mode {
+    --background: #111827;
+    --white: #1f2937;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #374151;
+    --light-blue: #1e3a50;
+}
+
+body.dark-mode {
+    background: var(--background);
+    color: var(--text);
+}
+
+body.dark-mode .main-content,
+body.dark-mode .content-area {
+    background: var(--background);
+    color: var(--text);
+}
+
+body.dark-mode .topbar,
+body.dark-mode .stat-card,
+body.dark-mode .quiz-card,
+body.dark-mode .progress-card,
+body.dark-mode .study-goal-card,
+body.dark-mode .study-streak-card,
+body.dark-mode .weekly-calendar-card,
+body.dark-mode .monthly-report-card,
+body.dark-mode .monthly-comparison,
+body.dark-mode .achievement-card,
+body.dark-mode .recent-box,
+body.dark-mode .notes-content,
+body.dark-mode .topic-sidebar,
+body.dark-mode .study-timer-card,
+body.dark-mode .flashcard-stat-card {
+    background: #1f2937;
+    color: #f3f4f6;
+    border-color: #374151;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode small,
+body.dark-mode span {
+    color: inherit;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #111827;
+    color: #f3f4f6;
+    border-color: #4b5563;
+}
+
+body.dark-mode .nav-link {
+    color: #e5e7eb;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+    background: #263c52;
+    color: #ffffff;
+}
+
+body.dark-mode .page-description {
+    color: #9ca3af;
+}
+
+body.dark-mode .progress-track,
+body.dark-mode .daily-progress-track,
+body.dark-mode .timer-progress-track {
+    background: #374151;
+}
+/* =================================
+   DARK MODE - REMAINING DASHBOARD CARDS
+================================= */
+
+body.dark-mode .monthly-stat,
+body.dark-mode .comparison-stat,
+body.dark-mode .subject-card,
+body.dark-mode .achievements-summary,
+body.dark-mode .weekly-calendar-day,
+body.dark-mode .recent-topic-card {
+    background: #1f2937 !important;
+    color: #f3f4f6 !important;
+    border-color: #374151 !important;
+}
+
+body.dark-mode .monthly-stat *,
+body.dark-mode .comparison-stat *,
+body.dark-mode .subject-card *,
+body.dark-mode .achievements-summary *,
+body.dark-mode .weekly-calendar-day *,
+body.dark-mode .recent-topic-card * {
+    color: #f3f4f6;
+}
+
+body.dark-mode .weekly-calendar-day {
+    background: #263445 !important;
+}
+
+body.dark-mode .achievement-card {
+    background: #1f2937 !important;
+}
+
+body.dark-mode .achievement-status {
+    color: #a7f3d0 !important;
+}
+/* =====================================
+   DARK MODE - EXAMINATION CENTRE
+===================================== */
+
+/* Examination statistics */
+body.dark-mode .exam-stat-card {
+    background: #263445 !important;
+    border: 1px solid #374151;
+}
+
+body.dark-mode .exam-stat-card strong {
+    color: #38bdf8 !important;
+}
+
+body.dark-mode .exam-stat-card span {
+    color: #cbd5e1 !important;
+}
+
+/* Examination history */
+body.dark-mode .exam-history-item {
+    background: #263445 !important;
+    border-color: #4b5563 !important;
+}
+
+body.dark-mode .exam-history-item h3,
+body.dark-mode .exam-history-item p {
+    color: #e5e7eb !important;
+}
+
+/* Performance chart */
+body.dark-mode .exam-chart {
+    background: #263445 !important;
+}
+
+body.dark-mode .exam-chart-track {
+    background: #374151 !important;
+}
+
+body.dark-mode .exam-chart-label,
+body.dark-mode .exam-chart-column small {
+    color: #cbd5e1 !important;
+}
+
+/* Examination mode choices */
+body.dark-mode .exam-mode-options label {
+    background: #263445 !important;
+    color: #f3f4f6 !important;
+    border-color: #4b5563 !important;
+}
+
+body.dark-mode .exam-mode-options label:has(input:checked) {
+    background: #164e63 !important;
+    color: #ffffff !important;
+    border-color: #0891b2 !important;
+}
+
+/* MCQ answer buttons */
+body.dark-mode #quizContent button {
+    background: #263445;
+    color: #f3f4f6;
+    border: 1px solid #4b5563;
+}
+
+body.dark-mode #quizContent button:hover {
+    background: #164e63;
+}
+
+/* Examination feedback */
+body.dark-mode #examSetupFeedback {
+    color: #e5e7eb;
+}
+/* =========================================
+   MEDMICRO - ENHANCED MOBILE RESPONSIVENESS
+========================================= */
+
+/* Tablets and smaller laptops */
+@media (max-width: 950px) {
+
+    .content-area {
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template: repeat(2, 1fr)
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-sidebar {
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+    .study-goals-grid,
+    .montly-report-grid,
+    .comparison-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Smartphones */
+@media (max-width:650px) {
+    
+    html,
+    body {
+        width:100%;
+        overflow-x: hidden;
+    }
+
+    .app,
+    .main-content {
+        width: 100%;
+        min-width: 0,
+    }
+
+    .content-area {
+        padding:14px
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 12px;
+    }
+
+    .topbar-title h3 {
+        font-size: 15px;
+    }
+
+    .topbar-title small {
+        font-size: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+        padding: 8px;
+    }
+
+    .sidebar {
+        width:250px;
+        max-width: 85vw;
+        overflow-y: auto;
+    }
+
+    .welcome-banner {
+        padding: 22px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
+
+    .creator-name {
+        font-size: 18px;
+    }
+
+    .stats-grid,
+    .subject-grid,
+    .study-goals-grid,
+    .monthly-report-grid,
+    .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card,
+    .subject-card,
+    .quiz-card,
+    .notes-content,
+    .topic-sidebar {
+        padding: 17px;
+        min-width: 0;
+    }
+
+    .section-heading h2 {
+        font-size: 23px
+    }
+
+    .notes-content p,
+    .notes-content li {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .notes-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .notes-actions {
+        flex-direction: column;
+    }
+
+    .notes-actins button {
+        width:100%;
+    }
+
+    .timer-session-options {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .study-timer-card {
+        padding: 18px;
+    }
+
+    .timer-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .timer-controls button {
+        flex: 1 1 100px;
+    }
+
+    .flashcard-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-chart {
+        overflow-x: auto;
+    }
+
+    exam-mode-options {
+        flex-direction: column;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    .focus-exit-btn {
+        top: 10px;
+        right: 10px;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 20px 12px;
+    }
+}
+
+/* Very small smartphones */
+@media (max-width: 380px) {
+
+    .content-area {
+        padding: 10px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 21px
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .study-timer-card {
+        padding: 12px;
+    }
+
+    .notes-content,
+    .quiz-card {
+        padding: 13px;
+    }
+}
+/* STUDY NOTES READING PROGRESS */
+
+.reading-progress-container {
+    width: 100%;
+    height: 7px;
+    background: #dce5ed;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.reading-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #1684b8, #20b89a);
+    border-radius: 10px;
+    transition: width 0.15s ease;
+}
+/* =====================================
+   MEDMICRO PREMIUM DASHBOARD DESIGN
+===================================== */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.045);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translate(-5px);
+    box-shadow: 0 12px 25px rgba(16, 44, 70, 0.10);
+}
+
+.stat-card h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.stat-card span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.subject-card {
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.04);
+    transition: all 0.25s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rbga(16, 44, 70, 0.10);
+    border-color: #b8ddeb;
+}
+
+.recent-box {
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.04);
+}
+
+.section-heading h2 {
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+/* Dark mode compatibility */
+
+body.dark-mode .stat-card,
+body.dark-mode .subject-card,
+body.dark-mode .recent-box {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15)
+}
+
+/* =====================================
+   MEDMICRO PREMIUM SIDEBAR REDESIGN
+===================================== */
+
+.sidebar {
+    background: linear-gradient(180deg, #102c46 0%, #153b58 100%);
+    padding: 28px 16px;
+}
+
+.brand {
+    padding: 12px 10px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 25px;
+}
+
+.brand-icon {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.brand h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.nav-heading {
+    margin: 22px 10px 12px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #8fb4cc;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 12px 14px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d7e4ed;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, #1684b8, #176b91);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-link.active:hover {
+    transform: translateX(3px);
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+}
+
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 20px;
+    margin-top: auto;
+    line-height: 1.9;
+}
+
+/* Dark mode compatibility */
+
+body.dark-mode .sidebar {
+    background: linear-gradient(180deg, #0b1725 0%, #142b40 100%);
+}
+
+body.dark-mode .nav-link.active {
+    background: linear-gradient(90deg, #087da9, #155e75);
+}
+
+body.dark-mode .nav-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .nav-link.active:hover {
+    background: linear-gradient(90deg, #087da9, #155e75);
+}
+
+/* =====================================
+   MEDMICRO PREMIUM STUDY NOTES DESIGN
+===================================== */
+
+/* Main notes reading area */
+.notes-content {
+    padding: 32px;
+    border-radius: 16px;
+    line-height: 1.85;
+    box-shadow: 0 5px 20px rgba(16, 44, 70, 0.045);
+}
+
+/* Main topic title */
+.notes-content h1 {
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eaf5fb;
+}
+
+/* Section headings */
+.notes-content h2 {
+    color: #087ba8;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 32px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid #1684b8;
+}
+
+/* Subheadings */
+.notes-content h3 {
+    color: #155e75;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 23px 0 10px;
+}
+
+/* Paragraphs */
+.notes-content p {
+    color: #425466;
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+/* Lists */
+.notes-content ul,
+.notes-content ol {
+    padding-left: 28px;
+    margin: 14px 0 20px;
+}
+
+.notes-content li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+
+/* Important information boxes */
+.info-box {
+    padding: 21px;
+    margin: 25px 0;
+    border-radius: 10px;
+    border-left-width: 5px;
+    line-height: 1.85;
+    box-shadow: 0 3px 12px rgba(16, 44, 70, 0.04);
+}
+
+/* Revision boxes */
+.revision-box {
+    padding: 22px;
+    margin: 28px 0;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+/* Tables inside notes */
+.notes-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+}
+
+.notes-content th {
+    background: #eaf5fb;
+    color: #102c46;
+    font-weight: 700;
+    padding: 13px;
+    text-align: left;
+}
+
+.notes-content td {
+    padding: 12px;
+    border: 1px solid #e4eaf0;
+    line-height: 1.7;
+}
+
+.notes-content tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Dark mode */
+body.dark-mode .notes-content h1 {
+    border-bottom-color: #374151;
+}
+
+body.dark-mode .notes-content h2 {
+    color: #38bdf8;
+}
+
+body.dark-mode .notes-content h3 {
+    color: #7dd3fc;
+}
+
+body.dark-mode .notes-content p,
+body.dark-mode .notes-content li {
+    color: #e5e7eb;
+}
+
+body.dark-mode .notes-content th {
+    background: #263c52;
+    color: #ffffff;
+}
+
+body.dark-mode .notes-content td {
+    border-color: #374151;
+}
+
+body.dark-mode .notes-content tr:nth-child(even) {
+    background: #263445;
+}
+
+/* Mobile notes */
+@media (max-width: 650px) {
+    .notes-content {
+        padding: 19px;
+    }
+
+    .notes-content h1 {
+        font-size: 24px;
+    }
+
+    .notes-content h2 {
+        font-size: 19px;
+        margin-top: 26px;
+    }
+
+    .notes-content h3 {
+        font-size: 16px;
+    }
+
+    .info-box,
+    .revision-box {
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   MEDMICRO PREMIUM STUDY NOTES DESIGN
+===================================== */
+
+/* Main notes reading area */
+.notes-content {
+    padding: 32px;
+    border-radius: 16px;
+    line-height: 1.85;
+    box-shadow: 0 5px 20px rgba(16, 44, 70, 0.045);
+}
+
+/* Main topic title */
+.notes-content h1 {
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eaf5fb;
+}
+
+/* Section headings */
+.notes-content h2 {
+    color: #087ba8;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 32px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid #1684b8;
+}
+
+/* Subheadings */
+.notes-content h3 {
+    color: #155e75;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 23px 0 10px;
+}
+
+/* Paragraphs */
+.notes-content p {
+    color: #425466;
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+/* Lists */
+.notes-content ul,
+.notes-content ol {
+    padding-left: 28px;
+    margin: 14px 0 20px;
+}
+
+.notes-content li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+
+/* Important information boxes */
+.info-box {
+    padding: 21px;
+    margin: 25px 0;
+    border-radius: 10px;
+    border-left-width: 5px;
+    line-height: 1.85;
+    box-shadow: 0 3px 12px rgba(16, 44, 70, 0.04);
+}
+
+/* Revision boxes */
+.revision-box {
+    padding: 22px;
+    margin: 28px 0;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+/* Tables inside notes */
+.notes-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+}
+
+.notes-content th {
+    background: #eaf5fb;
+    color: #102c46;
+    font-weight: 700;
+    padding: 13px;
+    text-align: left;
+}
+
+.notes-content td {
+    padding: 12px;
+    border: 1px solid #e4eaf0;
+    line-height: 1.7;
+}
+
+.notes-content tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Dark mode */
+body.dark-mode .notes-content h1 {
+    border-bottom-color: #374151;
+}
+
+body.dark-mode .notes-content h2 {
+    color: #38bdf8;
+}
+
+body.dark-mode .notes-content h3 {
+    color: #7dd3fc;
+}
+
+body.dark-mode .notes-content p,
+body.dark-mode .notes-content li {
+    color: #e5e7eb;
+}
+
+body.dark-mode .notes-content th {
+    background: #263c52;
+    color: #ffffff;
+}
+
+body.dark-mode .notes-content td {
+    border-color: #374151;
+}
+
+body.dark-mode .notes-content tr:nth-child(even) {
+    background: #263445;
+}
+
+/* Mobile notes */
+@media (max-width: 650px) {
+    .notes-content {
+        padding: 19px;
+    }
+
+    .notes-content h1 {
+        font-size: 24px;
+    }
+
+    .notes-content h2 {
+        font-size: 19px;
+        margin-top: 26px;
+    }
+
+    .notes-content h3 {
+        font-size: 16px;
+    }
+
+    .info-box,
+    .revision-box {
+        padding: 16px;
+    }
+}
+/* Smooth transitions for interactive elements */
+button,
+a,
+.stat-card,
+.subject-card,
+.feature-card,
+.topic-button,
+.nav-link,
+.info-box,
+.revision-box {
+    transition: all 0.3s ease;
+}
+
+/* Button interaction */
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Smooth link interaction */
+a:hover {
+    transition: color 0.25s ease;
+}
+
+/* Gentle appearance animation */
+@keyframes fadeInUp {
+    from{
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* Animate main content  areas */
+.main-content {
+    animation: fadeInUp 0.5s ease both;
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media(prefers-reduced-motion: reduced) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   FIX: DASHBOARD CARD HOVER EFFECTS
+===================================== */
+
+.stat-card,
+.subject-card,
+.progress-card,
+.study-goal-card,
+.study-streak-card,
+.weekly-calendar-card,
+.monthly-report-card,
+.monthly-comparison,
+.achievement-card,
+.recent-box {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Lift dashboard cards when hovered */
+.stat-card:hover,
+.subject-card:hover,
+.progress-card:hover,
+.study-goal-card:hover,
+.study-streak-card:hover,
+.weekly-calendar-card:hover,
+.monthly-report-card:hover,
+.monthly-comparison:hover,
+.achievement-card:hover,
+.recent-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 44, 70, 0.12);
+    border-color: #b8ddeb;
+}
+
+/* =====================================
+   MEDMIC TYPOGRAPHY IMPROVEMENT
+===================================== */
+
+/* Modern, clean font throughout the website */
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Consistent heading appearance */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+}
+
+/* Improve paragraph readability */
+p {
+    line-height: 1.7;
+}
+
+/* Make buttons and form controls consistent */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =====================================
+   MEDMIC TEXT COLOUR CONSISTENCY
+===================================== */
+
+/* Main page headings */
+.main-content h1,
+.main-content h2,
+.section-heading h2 {
+    color: var(--navy);
+}
+
+/* Card headings */
+.stat-card h2,
+.subject-card h3,
+.recent-box h3 {
+    color: var(--navy);
+}
+
+/* Descriptions and supporting text */
+.page-description,
+.section-heading p,
+.subject-card p,
+.topbar-title small {
+    color: var(--muted);
+}
+
+/* Improve links */
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+/* Consistent emphasis */
+strong,
+b {
+    color: var(--navy);
+}
+/* Improve welcome banner text visibility */
+.welcome-banner h1,
+.welcome-banner h2,
+.welcome-banner h3 {
+    color: #ffffff;
+}
+/* QUESTION OF THE DAY */
+.question-day-section {
+    margin: 30px 0;
+}
+
+.question-day-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-day-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(16, 44, 70, 0.12);
+}
+
+.question-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.question-day-label {
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.question-day-header p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.question-day-icon {
+    font-size: 2rem;
+}
+
+.question-day-card h3 {
+    color: var(--text);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.daily-options {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.daily-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--background);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.daily-option:hover {
+    border-color: var(--blue);
+    background: var(--light-blue);
+}
+
+.daily-option.selected {
+    border: 2px solid var(--blue);
+    background: var(--light-blue);
+}
+
+.daily-option input {
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.daily-question-feedback {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.daily-question-feedback.correct {
+    background: #e8f7ed;
+    color: #18743a;
+}
+
+.daily-question-feedback.incorrect {
+    background: #fff0ed;
+    color: #b43b2c;
+}
+
+#submitDailyAnswer {
+    margin-top: 5px;
+}
+
+#submitDailyAnswer:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .question-day-card {
+        padding: 18px;
+    }
+
+    .question-day-card h3 {
+        font-size: 1rem;
+    }
+}
+
+/* =========================================
+   MEDMICRO - PREMIUM DASHBOARD APPEARANCE
+   SIDEBAR AND WELCOME BANNER
+========================================= */
+
+/* PREMIUM SIDEBAR */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: linear-gradient(
+        180deg,
+        #0d263d 0%,
+        #123b56 100%
+    );
+
+    padding: 28px 16px;
+    box-shadow: 4px 0 18px rgba(15, 35, 55, 0.10);
+}
+
+/* Sidebar brand icon */
+.brand-icon {
+    background: linear-gradient(135deg, #1596bd, #20b6a5);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+}
+
+/* Navigation headings */
+.nav-heading {
+    color: #80a9bf;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    margin-top: 25px;
+}
+
+/* Navigation links */
+.nav-link {
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    padding: 13px 12px;
+}
+
+/* Navigation hover */
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    border-left-color: #38bdf8;
+    transform: translateX(3px);
+}
+
+/* Active navigation item */
+.nav-link.active {
+    background: rgba(45, 212, 191, 0.16);
+    color: #ffffff;
+    border-left-color: #2dd4bf;
+    font-weight: 700;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: auto;
+}
+
+/* PREMIUM WELCOME BANNER */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #102c46 0%,
+        #124b63 55%,
+        #087e83 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 42px;
+
+    box-shadow: 0 14px 35px rgba(16, 44, 70, 0.17);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Decorative banner glow */
+.welcome-banner::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -90px;
+    top: -110px;
+    border-radius: 50%;
+    background: rgba(45, 212, 191, 0.12);
+    pointer-events: none;
+}
+
+/* Keep banner content above decoration */
+.welcome-banner > div {
+    position: relative;
+    z-index: 1;
+}
+
+/* Welcome heading */
+.welcome-banner h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+/* Welcome banner icon */
+.banner-icon {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+        height: 100dvh;
+        z-index: 1000;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .welcome-banner {
+        padding: 25px 22px;
+        gap: 12px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - PREMIUM STATISTICS CARDS
+========================================= */
+
+.stats-grid {
+    gap: 16px;
+    margin-top: 25px;
+}
+
+/* Individual statistics cards */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #fafdff);
+    border: 1px solid #e3edf3;
+    border-radius: 16px;
+    padding: 23px;
+    min-height: 125px;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Teal accent at the top of each card */
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #1596bd, #20b89a);
+}
+
+/* Statistics labels */
+.stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 8px;
+}
+
+/* Statistics numbers */
+.stat-card h2 {
+    color: #102c46;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 5px 0;
+}
+
+/* Supporting descriptions */
+.stat-card small {
+    display: block;
+    color: #8293a5;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Hover effect */
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #9bded7;
+    box-shadow: 0 12px 25px rgba(16, 44, 70, 0.10);
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .stat-card {
+        padding: 17px;
+        min-height: 110px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 380px) {
+    .stat-card h2 {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - PREMIUM SUBJECT CARDS
+========================================= */
+
+.subject-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 175px;
+    border: 1px solid #e5edf3;
+    border-radius: 17px;
+    background: #ffffff;
+    padding: 25px;
+
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.045);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Individual subject accent colours */
+.subject-card:nth-child(1) {
+    --subject-accent: #10a878;
+}
+
+.subject-card:nth-child(2) {
+    --subject-accent: #4385d5;
+}
+
+.subject-card:nth-child(3) {
+    --subject-accent: #e56b91;
+}
+
+.subject-card:nth-child(4) {
+    --subject-accent: #8965d5;
+}
+
+/* Coloured top accent */
+.subject-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--subject-accent, #1596bd);
+}
+
+/* Subject titles */
+.subject-card h3 {
+    color: #102c46;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* Subject descriptions */
+.subject-card p {
+    color: #718096;
+    line-height: 1.7;
+}
+
+/* Subject card hover */
+.subject-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--subject-accent, #1596bd);
+    box-shadow: 0 12px 25px rgba(16, 44, 70, 0.09);
+}
+
+/* Subject action buttons */
+.subject-card button {
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Mobile spacing */
+@media (max-width: 650px) {
+    .subject-card {
+        min-height: 150px;
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - PREMIUM ACHIEVEMENTS
+========================================= */
+
+/* Achievement summary banner */
+.achievements-summary {
+    background: linear-gradient(
+        120deg,
+        #e9faf5,
+        #f0fdfa
+    );
+    border: 1px solid #bceadd;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 4px 14px rgba(15, 159, 131, 0.04);
+}
+
+/* Achievement cards */
+.achievement-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    border: 1px solid #e3eaf0;
+    background: #ffffff;
+    padding: 25px 17px;
+    transition: all 0.25s ease;
+}
+
+/* Locked achievements */
+.achievement-card:not(.unlocked) {
+    opacity: 0.55;
+    background: #f8fafc;
+}
+
+/* Earned achievements */
+.achievement-card.unlocked {
+    opacity: 1;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #effcf7
+    );
+    border: 1px solid #8bdac5;
+    box-shadow: 0 6px 18px rgba(15, 159, 131, 0.09);
+}
+
+/* Earned card accent */
+.achievement-card.unlocked::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #0f9f83,
+        #42c9a7
+    );
+}
+
+/* Achievement icons */
+.achievement-icon {
+    font-size: 40px;
+    transition: transform 0.25s ease;
+}
+
+.achievement-card.unlocked .achievement-icon {
+    filter: drop-shadow(0 3px 5px rgba(15, 159, 131, 0.15));
+}
+
+/* Hover effect for earned cards */
+.achievement-card.unlocked:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(15, 159, 131, 0.14);
+}
+
+/* Achievement titles */
+.achievement-card h4 {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Achievement status */
+.achievement-status {
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.achievement-card.unlocked .achievement-status {
+    background: #c9f7e9;
+    color: #08785f;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .achievement-card {
+        padding: 20px 12px;
+    }
+
+    .achievement-icon {
+        font-size: 34px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - PREMIUM FLASHCARD CENTRE
+========================================= */
+
+/* Flashcard statistics */
+.flashcard-stat-card {
+    border-radius: 16px;
+    border: 1px solid #e1ebf1;
+    box-shadow: 0 5px 18px rgba(16, 44, 70, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flashcard-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(16, 44, 70, 0.09);
+}
+
+.flashcard-stat-card h2 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* Subject selection */
+.flashcard-filter select {
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid #d5e2eb;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flashcard-filter select:focus {
+    outline: none;
+    border-color: #1596bd;
+    box-shadow: 0 0 0 3px rgba(21, 150, 189, 0.12);
+}
+
+/* Flashcard progress */
+.flashcard-progress {
+    color: #155e75;
+    font-weight: 700;
+    align-items: center;
+}
+
+/* Main flashcard */
+.flashcard {
+    position: relative;
+    min-height: 320px;
+    padding: 45px 35px;
+    border: 1px solid #cce5ef;
+    border-top: 5px solid #1596bd;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f4fbfe
+    );
+
+    box-shadow: 0 12px 30px rgba(16, 44, 70, 0.08);
+
+    transition: box-shadow 0.25s ease;
+}
+
+.flashcard:hover {
+    transform: none;
+    box-shadow: 0 16px 35px rgba(16, 44, 70, 0.12);
+}
+
+/* Flashcard question and answer */
+#flashcardContent h2 {
+    color: #102c46;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#flashcardContent p {
+    color: #526579;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Revealed answer */
+.flashcard-answer {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid #ccefe4;
+    border-radius: 12px;
+    background: #effcf7;
+    color: #08785f;
+    line-height: 1.8;
+}
+
+/* Flashcard action buttons */
+#flipFlashcard,
+#previousFlashcard,
+#nextFlashcard {
+    border-radius: 9px;
+    padding: 13px 20px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+#flipFlashcard:hover,
+#previousFlashcard:hover,
+#nextFlashcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(16, 44, 70, 0.12);
+}
+
+/* Rating panel */
+.flashcard-rating {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #e1ebf1;
+    border-radius: 16px;
+    background: #f7fafc;
+}
+
+.flashcard-rating p {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Rating buttons */
+.flashcard-rating button {
+    min-width: 105px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flashcard-rating button:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(16, 44, 70, 0.10);
+}
+
+/* Feedback message */
+#flashcardFeedback {
+    padding: 12px;
+    border-radius: 10px;
+    background: #eaf8f5;
+    color: #08785f;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+    .flashcard {
+        min-height: 260px;
+        padding: 28px 20px;
+    }
+
+    #flashcardContent h2 {
+        font-size: 21px;
+    }
+
+    #flashcardContent p {
+        font-size: 15px;
+    }
+
+    .flashcard-rating {
+        padding: 17px 12px;
+    }
+
+    .flashcard-rating button {
+        min-width: 90px;
+    }
+}
+
+/* Dark mode compatibility */
+body.dark-mode .flashcard {
+    background: linear-gradient(145deg, #1f2937, #26384a);
+    border-color: #3b5368;
+    border-top-color: #2dd4bf;
+}
+
+body.dark-mode #flashcardContent h2 {
+    color: #f1f5f9;
+}
+
+body.dark-mode #flashcardContent p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .flashcard-answer {
+    background: #173b36;
+    border-color: #28675a;
+    color: #a7f3d0;
+}
+
+body.dark-mode .flashcard-rating {
+    background: #263445;
+    border-color: #374151;
+}
+
+body.dark-mode .flashcard-rating p {
+    color: #f1f5f9;
+}
+/* Premium Flashcard Subject Dropdown */
+.flashcard-filter select {
+    min-width: 180px;
+    max-width: 100%;
+    height: 46px;
+    padding: 0 42px 0 15px;
+    border: 1px solid #cbdde8;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #17324d;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #526579 50%),
+        linear-gradient(135deg, #526579 50%, transparent 50%);
+    background-position:
+        calc(100% - 17px) 19px,
+        calc(100% - 12px) 19px;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 3px 10px rgba(16, 44, 70, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flashcard-filter select:hover {
+    border-color: #1596bd;
+}
+
+.flashcard-filter select:focus {
+    outline: none;
+    border-color: #1596bd;
+    box-shadow: 0 0 0 3px rgba(21, 150, 189, 0.13);
+}
+
+/* Dark mode */
+body.dark-mode .flashcard-filter select {
+    background-color: #263445;
+    color: #f1f5f9;
+    border-color: #475569;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #cbd5e1 50%),
+        linear-gradient(135deg, #cbd5e1 50%, transparent 50%);
+}
+/* Flashcard dropdown - cover both existing selector containers */
+.flashcard-filter select,
+.flashcard-subject-selector select {
+    min-width: 180px;
+    height: 46px;
+    padding: 0 40px 0 14px;
+    border: 1px solid #cbdde8;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #17324d;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #526579 50%),
+        linear-gradient(135deg, #526579 50%, transparent 50%);
+    background-position:
+        calc(100% - 17px) 19px,
+        calc(100% - 12px) 19px;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    box-shadow: 0 3px 10px rgba(16, 44, 70, 0.05);
+    transition: all 0.2s ease;
+}
+
+.flashcard-filter select:hover,
+.flashcard-subject-selector select:hover {
+    border-color: #1596bd;
+}
+
+.flashcard-filter select:focus,
+.flashcard-subject-selector select:focus {
+    outline: none;
+    border-color: #1596bd;
+    box-shadow: 0 0 0 3px rgba(21, 150, 189, 0.13);
+}
+
+body.dark-mode .flashcard-filter select,
+body.dark-mode .flashcard-subject-selector select {
+    background-color: #263445;
+    color: #f1f5f9;
+    border-color: #475569;
+}
